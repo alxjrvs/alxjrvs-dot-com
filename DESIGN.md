@@ -11,7 +11,7 @@ saved for the die: the thing you roll.
 
 ## 1. Principles
 
-1. **Projects first.** Everything else frames the five projects (and the
+1. **Projects first.** Everything else frames the six projects (and the
    campaigns running on one of them, Kith.town).
 2. **One loud thing at a time.** `brand` carries the identity. `brand-2` is the
    pop, and it appears in exactly one place: the die. Never use it for text.
