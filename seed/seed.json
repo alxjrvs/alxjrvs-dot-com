@@ -210,6 +210,22 @@
   "content": {
     "projects": [
       {
+        "id": "project-duality",
+        "slug": "duality",
+        "status": "published",
+        "data": {
+          "order": 6,
+          "title": "Duality.town",
+          "summary": "A searchable, linkable reference for the Daggerheart SRD, with every rule, card and stat block, plus a character builder and campaigns.",
+          "link": "https://duality.town",
+          "link_label": "duality.town",
+          "shot": "duality",
+          "kicker": "Daggerheart \u00b7 SRD and characters",
+          "accent": "#3b2a5c",
+          "accent_dark": "#f2c14e"
+        }
+      },
+      {
         "id": "project-kith",
         "slug": "kith",
         "status": "published",
