@@ -66,6 +66,10 @@ for (const { name, link } of projects) {
     const response = await page.goto(link, { waitUntil: "networkidle", timeout: 45_000 });
     // Never file a picture of an error page as the project.
     if (!response?.ok()) throw new Error(`answered ${response?.status() ?? "nothing"}`);
+    // Headless Chromium hides scrollbars, but a site's `scrollbar-gutter:
+    // stable` still keeps their room, a blank strip down the right edge
+    // (salvageunion.io had one). Give that room back to the page.
+    await page.addStyleTag({ content: "html { scrollbar-gutter: auto !important; }" });
     await page.waitForTimeout(1500); // let fonts and entrance animations settle
     const png = await page.screenshot();
     const full = `public/assets/work/${name}.webp`;
