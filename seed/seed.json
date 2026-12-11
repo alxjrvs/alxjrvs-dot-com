@@ -210,6 +210,22 @@
   "content": {
     "projects": [
       {
+        "id": "project-jrvs-works",
+        "slug": "jrvs-works",
+        "status": "published",
+        "data": {
+          "order": 7,
+          "title": "JRVS.works",
+          "summary": "Tools for Tables: the one home for these tabletop tools, from RANDSUM to Duality.town, plus SrdTown, the kit the reference sites are built on.",
+          "link": "https://jrvs.works",
+          "link_label": "jrvs.works",
+          "shot": "jrvs-works",
+          "kicker": "Tabletop \u00b7 tools for tables",
+          "accent": "#02468b",
+          "accent_dark": "#ffa48a"
+        }
+      },
+      {
         "id": "project-duality",
         "slug": "duality",
         "status": "published",
