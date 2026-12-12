@@ -92,6 +92,37 @@ Projects bring their own `accent_dark` from their entry in the CMS
 
 Every text token clears AA (4.5:1). Keep it that way when re-skinning.
 
+### 2.5 Blueprint: the project index
+
+The projects are made under **JRVS.works**, the maker's studio signature, so
+the Projects section wears JRVS.works' own palette, "Blueprint" (from
+jrvs.works, which this section replaces). It is the only section that does:
+`.works` in `site.css` re-points the palette tokens inside it, so the cards,
+the arrow and Hold change colour without any rules of their own. The header,
+the splash and everything else stay Legal Pad.
+
+| Token         | Blueprint value   | What it is                         |
+| ------------- | ----------------- | ---------------------------------- |
+| `surface`     | `#02468b`         | blueprint blue                     |
+| `surface-bar` | `#0b4c92` at 74%  | the arrow's and Hold's glass       |
+| `line`        | `#4273b0`         | borders                            |
+| `line-strong` | `#5c88c1`         | screenshot frames                  |
+| `pattern`     | `#3464a0`         | the plat                           |
+| `fg`          | `#f3faff`         | headings, links                    |
+| `fg-body`     | `#e6f0f8`         | running text                       |
+| `fg-muted`    | `#cde1f0`         | summaries                          |
+| `fg-subtle`   | `#acd1e7`         | labels                             |
+| `brand`       | `#f3faff`         | the stamp, focus rings             |
+| `lamp`        | `#ffa48a`         | the stamp's dot, and nothing else  |
+
+Every text token clears AA against `#02468b` (`fg-subtle`, the quietest, is
+5.6:1). The **plat** behind it is the splash's dice grid read as a site plan:
+outlined dice in 3×3 neighbourhoods with streets and avenues, in `pattern`,
+fading out down the screen. It is a mask tile, `public/assets/plat.svg`,
+drawn by `node scripts/plat.mjs` (`bun run plat`); edit the script, never the
+SVG. The section's heading is the JRVS.works stamp, not a word (its name,
+from EmDash, is there for screen readers).
+
 ---
 
 ## 3. Typography
@@ -242,6 +273,12 @@ animations, the pip flicker, the carousel spin and the grid pulse (the grid's fa
 - **Header:** floating glass bar with the wordmark, the tagline copy, nav and
   the die. On the home page it's hidden until the splash
   recedes into it.
+- **JRVS.works stamp:** "JRVS" over ".WORKS", interlocked in a squircle, the
+  paths from jrvs.works (`src/components/JrvsStamp.astro`). One colour,
+  `currentColor`; its dot takes `--stamp-dot`, the `lamp` in the project
+  index and the stamp's own colour elsewhere. Never redrawn in type. It heads
+  the project index (64–92px tall by screen height, 52px on phones) and ends
+  the footer.
 - **Project card:** screenshot (16:10, or 4:3 on phones; a WebP at 1280 and
   640 wide, picked with `srcset`, lazy-loaded), title, summary in
   `fg-muted`, what it's built with as a mono label ("TypeScript · Bun"), and
@@ -378,7 +415,9 @@ animations, the pip flicker, the carousel spin and the grid pulse (the grid's fa
   starts them again; its state lasts the session. Any swipe, press, key or
   focus inside the carousel also stops it for the visit.
 - **Footer:** one mono line in `fg-subtle` over a `line` rule: the year and
-  the wordmark on the left, the email address and GitHub on the right. The
+  the wordmark on the left, then the JRVS.works stamp beside it (the maker's
+  mark: 26px tall, one colour, `fg-subtle` and `fg` on hover, linking to the
+  project index), and the email address and GitHub on the right. The
   wordmark keeps its own face here too. The address is spelled out ("dm (at)
   alxjrvs (dot) com") and made a link by script, so it is not harvested.
 - **About:** the bio opens with one plain sentence saying who this is and

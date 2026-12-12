@@ -6,6 +6,7 @@ import snapSrc from "../client/snap.ts?inline-script";
 import Die from "../components/Die.astro";
 import Footer from "../components/Footer.astro";
 import InlineScript from "../components/InlineScript.astro";
+import JrvsStamp from "../components/JrvsStamp.astro";
 import PostList from "../components/PostList.astro";
 import Prose from "../components/Prose.astro";
 import Base from "../layouts/Base.astro";
@@ -50,8 +51,10 @@ const ld = {
   <a class="scroll-cue" href="#projects" aria-label="Scroll down to projects"><span class="scroll-cue-label" aria-hidden="true">Scroll down</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
 </section>
 
-<section class="screen wrap" id="projects" aria-labelledby="projects-head" aria-roledescription="carousel">
-  <h2 id="projects-head">{projectsHead?.title}</h2>
+{/* The project index wears Blueprint, jrvs.works' look, and carries its
+    stamp as the heading: the projects are made under JRVS.works. */}
+<section class="screen wrap works" id="projects" aria-labelledby="projects-head" aria-roledescription="carousel">
+  <h2 id="projects-head" class="works-head"><JrvsStamp class="works-stamp" label="JRVS.works" /><span class="visually-hidden">{projectsHead?.title}</span></h2>
   <div class="carousel">
   <div class="cards" id="cards">
     {projects.map((p, i) => {

@@ -23,7 +23,8 @@
     "check:full": "bun run check && bun run build && bun run check:links",
     "screenshots": "node scripts/screenshots.mjs",
     "social-card": "node scripts/social-card.mjs",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "plat": "node scripts/plat.mjs > public/assets/plat.svg"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.3",
