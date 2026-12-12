@@ -449,6 +449,55 @@ h3 { font-size: clamp(1.75rem, 3.6vw, 2.25rem); line-height: 1.05; letter-spacin
 
 /* projects */
 #projects h2, #campaigns h2 { margin-bottom: clamp(24px, 4vh, 40px); }
+/* The project index is JRVS.works: it wears Blueprint, jrvs.works' palette,
+   over the same layout. Only the palette changes, so the cards, the arrow and
+   Hold pick it up through their usual tokens (DESIGN.md §2.5). */
+.works {
+  --surface: #02468b;
+  --surface-bar: rgba(11, 76, 146, .74);
+  --line: #4273b0;
+  --line-strong: #5c88c1;
+  --pattern: #3464a0;
+  --fg: #f3faff;
+  --fg-body: #e6f0f8;
+  --fg-muted: #cde1f0;
+  --fg-subtle: #acd1e7;
+  --brand: #f3faff;
+  --lamp: #ffa48a;
+  --focus: var(--brand);
+  --stamp-dot: var(--lamp);
+  --shadow: 0 30px 60px -30px rgba(0, 12, 34, .75);
+  position: relative;
+  isolation: isolate;
+  background: var(--surface);
+  color: var(--fg);
+}
+.works + .screen { border-top-color: transparent; }
+/* the plat: the splash's dice grid drawn as a blueprint site plan, outlined
+   blocks in neighbourhoods, in `pattern`, fading out down the screen */
+.works::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--pattern);
+  -webkit-mask-image: url('/assets/plat.svg'), linear-gradient(#000 30%, transparent 95%);
+          mask-image: url('/assets/plat.svg'), linear-gradient(#000 30%, transparent 95%);
+  -webkit-mask-size: 576px 384px, 100% 100%;
+          mask-size: 576px 384px, 100% 100%;
+  -webkit-mask-position: right -16px top -16px, 0 0;
+          mask-position: right -16px top -16px, 0 0;
+  -webkit-mask-repeat: repeat, no-repeat;
+          mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+}
+/* the heading is the stamp; the section's name is there for screen readers */
+.works-head { line-height: 0; }
+.works-stamp { display: block; height: clamp(64px, 10vh, 92px); width: auto; color: var(--brand); }
+.stamp-dot { fill: var(--stamp-dot, currentColor); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* Campaigns (from Kith.town) are the same carousel; their art is a
    painting, not a page, so it's framed on its middle rather than its top. */
 .campaign .shot img { object-position: center; }
@@ -654,6 +703,12 @@ h3 { font-size: clamp(1.75rem, 3.6vw, 2.25rem); line-height: 1.05; letter-spacin
 /* a link in the footer is a full 24px tall to tap, whatever its type size */
 .foot a { text-decoration: none; display: inline-block; padding-block: 5px; }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; }
+/* after the wordmark, the maker's mark: the JRVS.works stamp, in the
+   footer's own quiet colour, one colour (no lamp), linking to the projects */
+.foot-id { display: flex; align-items: center; }
+.foot .foot-works { display: block; margin-left: 8px; padding: 4px 0; color: var(--fg-subtle); }
+.foot-works svg { display: block; height: 26px; width: auto; }
+.foot .foot-works:hover { color: var(--fg); }
 .foot a:hover { color: var(--fg); }
 .inner .foot { margin-left: var(--gutter); margin-right: var(--gutter); padding: 0; }
 /* keep the footer's right end clear of the back-to-top button */
@@ -1016,6 +1071,7 @@ h3 { font-size: clamp(1.75rem, 3.6vw, 2.25rem); line-height: 1.05; letter-spacin
   .inner main { padding-top: calc(var(--bar-h) + 40px); }
   h2 { font-size: 2.25rem; }
   #projects h2, #campaigns h2 { margin-bottom: 18px; }
+  .works-stamp { height: 52px; }
   .cards { grid-auto-columns: 84%; gap: 16px; }
   .card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
   .card-body { gap: 10px; }

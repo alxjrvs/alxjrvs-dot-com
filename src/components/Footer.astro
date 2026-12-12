@@ -1,5 +1,6 @@
 ---
 import { site } from "../site";
+import JrvsStamp from "./JrvsStamp.astro";
 import Wordmark from "./Wordmark.astro";
 
 interface Props {
@@ -12,7 +13,9 @@ const { links = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class={Astro.props.class} role="contentinfo">
-  <span>© {year} <Wordmark /></span>
+  {/* the year, the wordmark, then the maker's mark: the JRVS.works stamp,
+      home to the project index */}
+  <span class="foot-id"><span>© {year} <Wordmark /></span><a class="foot-works" href="/#projects" aria-label="JRVS.works"><JrvsStamp /></a></span>
   {links && <span class="foot-links">
     {/* spelled out for people, not bots; client/chrome.ts turns it into a mailto: link */}
     <span class="mail" data-user={site.email.user} data-domain={site.email.domain}>{site.email.user} (at) {site.email.domain.replace(".", " (dot) ")}</span>
