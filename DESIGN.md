@@ -94,7 +94,7 @@ Every text token clears AA (4.5:1). Keep it that way when re-skinning.
 
 ### 2.5 Blueprint: the project index
 
-The projects are made under **JRVS.works**, the maker's studio signature, so
+The projects are made under **JRVS.works**, the maker's personal software factory, so
 the Projects section wears JRVS.works' own palette, "Blueprint" (from
 jrvs.works, which this section replaces). It is the only section that does:
 `.works` in `site.css` re-points the palette tokens inside it, so the cards,
